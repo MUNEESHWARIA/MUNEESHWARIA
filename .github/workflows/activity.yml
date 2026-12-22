@@ -1,0 +1,40 @@
+name: Refresh profile activity
+on:
+  schedule:
+    - cron: '25 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw statistics and contribution snakes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api graphql -f query='query {
+            user(login:"MUNEESHWARIA") {
+              contributionsCollection {
+                contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+              }
+              repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER) {
+                nodes { languages(first:30) { edges { size node { name } } } }
+              }
+            }
+          }' | python3 .github/activity.py
+      - name: Save refreshed artwork
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/{stats,streak,languages,graph,snake-light,snake-dark}.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh GitHub activity artwork'
+            git push
+          fi
