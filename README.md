@@ -1,36 +1,32 @@
-# Hi, I’m Muneeshwari N 👋
+# Muneeshwari N
 
-**M.Sc. Data Science at SASTRA University · Class of 2028 · Tamil Nadu, India**
+**Seeking data science and machine learning internships** · Tamil Nadu, India  
+M.Sc. Data Science, SASTRA University · Class of 2028
 
-When I worked in insurance investigations, I saw cases remain open after the fieldwork was done. Sometimes all that was missing was a document. That’s why I built ClaimFlow.
+As a data operator in insurance investigations, I saw cases stall after the fieldwork was complete. A single missing document could hold up a report. I wanted to know how often cases stalled and how a team could see what was holding them up.
 
-I have a B.Sc. in Mathematics and a Diploma in Data Science from IIT Madras. I’m looking for **data science and machine learning internships** where I can work with real operational data.
+## Insurance operations
 
-## Selected projects
+### [Claims backlog analysis](https://github.com/MUNEESHWARIA/business-data-management-capstone) · Excel, Google Sheets
+
+After removing duplicates, I analysed **1,079 case records** and compared pending rates across claim types. **37.6% of third-party cases** were pending, compared with **25.6% of other cases**. That 12 percentage point gap gave the team a starting point for reviewing the backlog.
 
 ### [ClaimFlow](https://github.com/MUNEESHWARIA/claimflow-insurance-investigation-system) · Python, FastAPI, PostgreSQL, Docker
 
-I built a web app to track accident investigations from case intake to final report delivery. The demo uses 100 synthetic cases across five districts in Tamil Nadu to show how teams can track pending documents and measure turnaround time.
+I built a web app that lets investigators see which documents are missing, who owns each assignment and when a report reaches the insurer. The [dashboard preview](https://github.com/MUNEESHWARIA/claimflow-insurance-investigation-system/blob/main/docs/images/overview.png) shows **100 synthetic cases** across five districts in Tamil Nadu. The project includes 53 automated tests covering permissions, case handoffs, dashboard totals and more.
 
-### [Human activity recognition](https://github.com/MUNEESHWARIA/sequential-har-hmm) · Python, scikit-learn, Hidden Markov Models
+## Machine learning and analytics
 
-Can a phone tell whether someone is sitting or standing? I compared three ways to classify six activities from smartphone sensor readings. Averaging logistic regression predictions across each continuous sequence gave the best result, **98.17% test accuracy per window**, up from 95.42% for individual windows. Each sequence contained just one activity, so recognising transitions is still an open question.
+- **[Human activity recognition](https://github.com/MUNEESHWARIA/sequential-har-hmm)** · I compared logistic regression and a Hidden Markov Model on smartphone sensor data from six activities. Averaging logistic regression predictions across each single-activity sequence raised per-window accuracy from **95.42% to 98.17%** on nine unseen participants. The test did not cover transitions between activities.
+- **[Cinema audience forecasting](https://github.com/MUNEESHWARIA/cinema-audience-forecasting)** · I compared LightGBM and other regression models against average attendance for each theatre. I documented how calculating attendance averages before splitting the data could make validation results too optimistic.
+- **[Personal finance dashboard](https://github.com/MUNEESHWARIA/personal-finance-power-bi)** · I built a Power BI report that compares monthly spending with category budgets. Across 324 fictional transactions, spending exceeded the annual budget by **₹8,908** after excluding transfers.
 
-### [Cinema audience forecasting](https://github.com/MUNEESHWARIA/cinema-audience-forecasting) · pandas, LightGBM, scikit-learn
+## Background and tools
 
-I forecast daily attendance for individual theatres in a Kaggle competition. I started with average attendance as a baseline, then compared models using weekday patterns, theatre characteristics and recent attendance.
+I hold a **Diploma in Data Science from IIT Madras** and a **B.Sc. in Mathematics**.
 
-### [Personal finance dashboard](https://github.com/MUNEESHWARIA/personal-finance-power-bi) · Power BI
-
-I built a dashboard to compare monthly spending with category budgets using 324 fictional transactions. I kept transfers out of income and expenses so moving money between accounts wouldn’t inflate either total.
-
-## What I’m exploring
-
-- **Insider threat detection** — Can a second model catch more missed incidents without overwhelming analysts with false alarms?
-- **Name That LLM on Kaggle** — Can punctuation, vocabulary and sentence structure help identify which language model wrote a short passage?
-
-## Tools I use
-
-**Data analysis** · Python, SQL, R, pandas, Excel, Power BI  
-**Machine learning** · scikit-learn, LightGBM, XGBoost  
-**Development** · FastAPI, PostgreSQL, Docker, Git, pytest
+| Area | Tools |
+| --- | --- |
+| Data analysis | Python, SQL, R, pandas, Excel, Power BI |
+| Machine learning | scikit-learn, LightGBM, XGBoost |
+| Application development | FastAPI, PostgreSQL, Docker, Git, pytest |
